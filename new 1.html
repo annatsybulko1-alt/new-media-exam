@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кейс-стади: Продвижение личного бренда студента-дизайнера</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#292524',
+                            900: '#1c1917',
+                        },
+                        brand: {
+                            light: '#fed7aa',
+                            DEFAULT: '#ea580c',
+                            dark: '#9a3412',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 250px;
+            }
+        }
+        .nav-item.active {
+            color: #ea580c;
+            border-left-color: #ea580c;
+            font-weight: 600;
+            background-color: #fff7ed;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-brand-light selection:text-brand-dark flex flex-col md:flex-row">
+
+    <!-- Chosen Palette: Warm Neutrals (Stone) with Terracotta (Brand) Accents -->
+    <!-- Application Structure Plan: The SPA is designed as a scrolling presentation dashboard, replacing traditional slides. It uses a persistent left-hand navigation to allow users (evaluators/stakeholders) to jump between the required case study sections (Project, Process, Timeline, etc.). The linear flow matches the presentation logic, but interactivity (tabs, charts) deepens engagement without cluttering the screen. This structure makes complex transmedia and strategy data easily digestible. -->
+    <!-- Visualization & Content Choices: 
+         - Target Audience: Doughnut Chart (Chart.js) -> Shows demographic split clearly. 
+         - Usability/Feedback: Bar Chart (Chart.js) -> Compares Week 5 feedback vs Week 11 adjustments, proving the value of testing.
+         - Transmedia Sitemap: CSS Grid Cards -> Maps platform to function (no SVG used, relies on Unicode/CSS).
+         - Content Plan: Interactive Tabs -> Prevents vertical fatigue when showing detailed day-by-day scenarios. 
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="w-full md:w-64 md:h-screen md:sticky md:top-0 bg-white border-r border-stone-200 shadow-sm z-50 overflow-y-auto">
+        <div class="p-6">
+            <h1 class="text-xl font-bold leading-tight text-stone-900 mb-2">Кейс-стади</h1>
+            <p class="text-xs text-stone-500 uppercase tracking-wider font-semibold">Коммуникативный дизайн</p>
+        </div>
+        <ul class="flex md:flex-col overflow-x-auto md:overflow-visible border-b md:border-b-0 border-stone-200" id="nav-menu">
+            <li><a href="#project" class="nav-item active block px-6 py-3 border-l-4 border-transparent text-sm hover:bg-stone-50 whitespace-nowrap">1. О проекте</a></li>
+            <li><a href="#research" class="nav-item block px-6 py-3 border-l-4 border-transparent text-sm hover:bg-stone-50 whitespace-nowrap">2. Аудитория & Исследование</a></li>
+            <li><a href="#process" class="nav-item block px-6 py-3 border-l-4 border-transparent text-sm hover:bg-stone-50 whitespace-nowrap">3. Дизайн-процесс</a></li>
+            <li><a href="#sitemap" class="nav-item block px-6 py-3 border-l-4 border-transparent text-sm hover:bg-stone-50 whitespace-nowrap">4. Сайт мэп (Экосистема)</a></li>
+            <li><a href="#content" class="nav-item block px-6 py-3 border-l-4 border-transparent text-sm hover:bg-stone-50 whitespace-nowrap">5. Контент-план</a></li>
+            <li><a href="#timeline" class="nav-item block px-6 py-3 border-l-4 border-transparent text-sm hover:bg-stone-50 whitespace-nowrap">6. Таймлайн</a></li>
+            <li><a href="#testing" class="nav-item block px-6 py-3 border-l-4 border-transparent text-sm hover:bg-stone-50 whitespace-nowrap">7. Юзабилити & Тесты</a></li>
+        </ul>
+    </nav>
+
+    <main class="flex-1 max-w-5xl mx-auto w-full p-6 md:p-12 space-y-24">
+
+        <section id="project" class="scroll-mt-12">
+            <div class="mb-8">
+                <span class="inline-block py-1 px-3 rounded-full bg-brand-light text-brand-dark text-xs font-bold tracking-wide uppercase mb-4">Раздел 1</span>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-stone-900 mb-6">Проект: «Невидимые следы»</h2>
+                <p class="text-lg text-stone-600 leading-relaxed mb-6">Вводный раздел презентует концепцию. Это рефлексивный проект для студентов 4 курса, где автор одновременно является объектом и создателем. Цель — развеять мифы о коммуникативном дизайне для абитуриентов, показав реальный процесс работы.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand opacity-10 rounded-bl-full"></div>
+                    <h3 class="text-xl font-bold mb-4">Суть проекта</h3>
+                    <p class="text-stone-600 mb-4">Документальное расследование с элементами интерактивности (Invisible Traces). Как цифровые дизайнеры оставляют невидимые "отпечатки" своего мышления в проектах.</p>
+                    <div class="font-medium text-brand">Центральное послание:</div>
+                    <blockquote class="italic text-stone-700 mt-2 border-l-2 border-brand pl-4">«Великий дизайн — это не только то, что вы видите, но и невидимые решения, процессы и мышление, стоящие за ним»</blockquote>
+                </div>
+                
+                <div class="bg-stone-900 text-stone-100 p-8 rounded-2xl shadow-md">
+                    <h3 class="text-xl font-bold mb-4 text-white">Цели</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="text-brand mr-2">✓</span> <span><b>Самоанализ:</b> критический анализ пути обучения и роста.</span></li>
+                        <li class="flex items-start"><span class="text-brand mr-2">✓</span> <span><b>Мета-дизайн:</b> создание опыта, продвигающего дизайн через повествование.</span></li>
+                        <li class="flex items-start"><span class="text-brand mr-2">✓</span> <span><b>Аутентичность:</b> преобразование сложных процессов в доступный контент.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="research" class="scroll-mt-12 pt-12 border-t border-stone-200">
+            <div class="mb-8">
+                <span class="inline-block py-1 px-3 rounded-full bg-stone-200 text-stone-800 text-xs font-bold tracking-wide uppercase mb-4">Раздел 2</span>
+                <h2 class="text-3xl font-serif font-bold text-stone-900 mb-6">Аудитория и Юзер-исследование</h2>
+                <p class="text-lg text-stone-600 leading-relaxed mb-6">Анализ целевой аудитории показывает, для кого создается проект. Исследование выявляет ключевые боли абитуриентов и начинающих специалистов, которые проект призван решить.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="w-full">
+                    <div class="chart-container">
+                        <canvas id="audienceChart"></canvas>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Инсайты исследования</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-stone-100 hover:border-brand transition-colors cursor-default">
+                            <div class="text-xl mb-2">🤔 <b>Миф аудитории</b></div>
+                            <p class="text-sm text-stone-600">Абитуриенты считают, что дизайн — это «умение красиво рисовать» (копирование мира на листе). Они не понимают разницы между графическим и коммуникационным дизайном.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-stone-100 hover:border-brand transition-colors cursor-default">
+                            <div class="text-xl mb-2">😰 <b>Боли и страхи</b></div>
+                            <p class="text-sm text-stone-600">Синдром самозванца, ловушка сравнения в социальных сетях, страх критики и непонимание того, как организовать рабочий процесс и пережить творческий кризис.</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl shadow-sm border border-stone-100 hover:border-brand transition-colors cursor-default">
+                            <div class="text-xl mb-2">🎯 <b>Потребность</b></div>
+                            <p class="text-sm text-stone-600">Аудитории нужны не только отполированные проекты в портфолио, а честный показ «кухни»: баланса сроков, работы с обратной связью и эволюции идей.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="scroll-mt-12 pt-12 border-t border-stone-200">
+            <div class="mb-8">
+                <span class="inline-block py-1 px-3 rounded-full bg-stone-200 text-stone-800 text-xs font-bold tracking-wide uppercase mb-4">Раздел 3</span>
+                <h2 class="text-3xl font-serif font-bold text-stone-900 mb-6">Дизайн-процесс автора</h2>
+                <p class="text-lg text-stone-600 leading-relaxed mb-6">Переход от академической среды к пониманию коммуникации. Этот раздел описывает нарратив трансформации студента, который ляжет в основу сценариев видео и постов.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="flex flex-col bg-stone-100 p-6 rounded-2xl relative">
+                    <div class="text-4xl font-black text-stone-200 absolute top-4 right-4">01</div>
+                    <h3 class="font-bold text-lg mb-3 mt-4 relative z-10">Имитация</h3>
+                    <p class="text-sm text-stone-600 relative z-10">Художественная школа. Системная работа в духе копирования мира. Поиск свободы трансформации в рамках строгих правил декоративной композиции.</p>
+                </div>
+                <div class="flex flex-col bg-stone-100 p-6 rounded-2xl relative">
+                    <div class="text-4xl font-black text-stone-200 absolute top-4 right-4">02</div>
+                    <h3 class="font-bold text-lg mb-3 mt-4 relative z-10">Сомнение</h3>
+                    <p class="text-sm text-stone-600 relative z-10">«Режим подготовки»: чтение кейсов, разбор айдентик. Сомнение как соратник. Понимание того, что визуал может «говорить» и требовать ответа от адресата.</p>
+                </div>
+                <div class="flex flex-col bg-brand text-white p-6 rounded-2xl relative shadow-lg shadow-brand/30">
+                    <div class="text-4xl font-black text-brand-dark opacity-50 absolute top-4 right-4">03</div>
+                    <h3 class="font-bold text-lg mb-3 mt-4 relative z-10">Диалог</h3>
+                    <p class="text-sm text-brand-light relative z-10">Осознание на вступительных испытаниях: дизайн — это не монолог автора, а диалог. Фокус смещается на системное мышление и решение проблем, а не украшательство.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="sitemap" class="scroll-mt-12 pt-12 border-t border-stone-200">
+            <div class="mb-8">
+                <span class="inline-block py-1 px-3 rounded-full bg-stone-200 text-stone-800 text-xs font-bold tracking-wide uppercase mb-4">Раздел 4</span>
+                <h2 class="text-3xl font-serif font-bold text-stone-900 mb-6">Сайт мэп (Трансмедийная экосистема)</h2>
+                <p class="text-lg text-stone-600 leading-relaxed mb-6">Вместо классической карты сайта для веб-ресурса, здесь представлена архитектура трансмедийного проекта. Каждая платформа раскрывает новые аспекты истории по принципам Spreadability и Drillability.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="border-2 border-stone-200 rounded-xl p-6 text-center hover:border-brand transition-all duration-300">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h4 class="font-bold text-lg">Instagram</h4>
+                    <span class="text-xs font-bold text-brand uppercase tracking-wider block mb-2">Эмоции & Выбор</span>
+                    <p class="text-sm text-stone-500">Мини-сериалы в Stories, интерактивные опросы, влияние аудитории на дизайн-решения.</p>
+                </div>
+                <div class="border-2 border-stone-200 rounded-xl p-6 text-center hover:border-brand transition-all duration-300">
+                    <div class="text-4xl mb-4">🎵</div>
+                    <h4 class="font-bold text-lg">TikTok</h4>
+                    <span class="text-xs font-bold text-brand uppercase tracking-wider block mb-2">Драма & Охват</span>
+                    <p class="text-sm text-stone-500">Быстрые 30-секундные видео с хуками, показ сложностей и прорывов для широкой аудитории.</p>
+                </div>
+                <div class="border-2 border-stone-200 rounded-xl p-6 text-center hover:border-brand transition-all duration-300">
+                    <div class="text-4xl mb-4">🎥</div>
+                    <h4 class="font-bold text-lg">YouTube</h4>
+                    <span class="text-xs font-bold text-brand uppercase tracking-wider block mb-2">Образование</span>
+                    <p class="text-sm text-stone-500">Глубокие разборы (Drillability), полная картина рабочего процесса и технические туториалы.</p>
+                </div>
+                <div class="border-2 border-stone-200 rounded-xl p-6 text-center hover:border-brand transition-all duration-300">
+                    <div class="text-4xl mb-4">✍️</div>
+                    <h4 class="font-bold text-lg">Blog / Discord</h4>
+                    <span class="text-xs font-bold text-brand uppercase tracking-wider block mb-2">Комьюнити</span>
+                    <p class="text-sm text-stone-500">Философия проекта, контекст, ответы на вопросы, рефлексия и обсуждения зрителей.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="content" class="scroll-mt-12 pt-12 border-t border-stone-200">
+            <div class="mb-8">
+                <span class="inline-block py-1 px-3 rounded-full bg-stone-200 text-stone-800 text-xs font-bold tracking-wide uppercase mb-4">Раздел 5</span>
+                <h2 class="text-3xl font-serif font-bold text-stone-900 mb-6">Контент-план & Сценарии</h2>
+                <p class="text-lg text-stone-600 leading-relaxed mb-6">Стратегия вовлечения через интерактивный сторителлинг. Детальный разбор кампании «Мой путь в дизайне: ты выбираешь, я показываю».</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+                <div class="flex border-b border-stone-200 overflow-x-auto">
+                    <button class="tab-btn px-6 py-4 font-semibold text-sm focus:outline-none border-b-2 border-brand text-brand whitespace-nowrap" data-target="tab-ig-day1">IG: День 1 (Stories)</button>
+                    <button class="tab-btn px-6 py-4 font-semibold text-sm focus:outline-none border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap" data-target="tab-ig-day2">IG: День 2-3 (Посты)</button>
+                    <button class="tab-btn px-6 py-4 font-semibold text-sm focus:outline-none border-b-2 border-transparent text-stone-500 hover:text-stone-800 whitespace-nowrap" data-target="tab-tiktok">Сценарий TikTok</button>
+                </div>
+
+                <div class="p-6 md:p-8">
+                    <div id="tab-ig-day1" class="tab-content active">
+                        <h4 class="text-xl font-bold mb-4">Интерактивный сериал (24 часа)</h4>
+                        <div class="space-y-4">
+                            <div class="flex">
+                                <div class="w-16 font-bold text-stone-400">09:00</div>
+                                <div class="flex-1 pb-4 border-b border-stone-100">
+                                    <span class="font-bold text-brand">История 1-2:</span> Постановка задачи и первый выбор. <br>
+                                    <span class="text-sm text-stone-500">Интерактив: Опрос 1 (Выбор концепции).</span>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="w-16 font-bold text-stone-400">13:00</div>
+                                <div class="flex-1 pb-4 border-b border-stone-100">
+                                    <span class="font-bold text-brand">История 3-4:</span> Процесс на основе выбора аудитории. Показ рабочего стола.
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="w-16 font-bold text-stone-400">16:00</div>
+                                <div class="flex-1 pb-4 border-b border-stone-100">
+                                    <span class="font-bold text-brand">История 5-6:</span> Второй критический момент. Тупик или креативное решение. <br>
+                                    <span class="text-sm text-stone-500">Интерактив: Опрос 2 (Как исправить?).</span>
+                                </div>
+                            </div>
+                            <div class="flex">
+                                <div class="w-16 font-bold text-stone-400">20:00</div>
+                                <div class="flex-1">
+                                    <span class="font-bold text-brand">История 9-10:</span> Развязка. Финальный результат совместной работы. <br>
+                                    <span class="text-sm text-stone-500">Текст: «Это не я создал проект. Мы создали его ВМЕСТЕ.»</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-ig-day2" class="tab-content">
+                        <h4 class="text-xl font-bold mb-4">Закрепление (Карусели)</h4>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-stone-50 p-5 rounded-lg border border-stone-200">
+                                <div class="font-bold mb-2">Карусель 1: «Как аудитория создала мой проект»</div>
+                                <p class="text-sm text-stone-600">Подробный разбор статистики голосов. Сравнение первоначальной задумки с итоговым результатом, на который повлияли подписчики.</p>
+                            </div>
+                            <div class="bg-stone-50 p-5 rounded-lg border border-stone-200">
+                                <div class="font-bold mb-2">Карусель 2: «Что я узнал из процесса»</div>
+                                <p class="text-sm text-stone-600">Инсайты и выводы. Подчеркивание главного месседжа: Дизайн — это коммуникация и диалог, а умение адаптироваться важнее жестких рамок.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-tiktok" class="tab-content">
+                        <h4 class="text-xl font-bold mb-4">Структура 30-секундного видео</h4>
+                        <ul class="space-y-3">
+                            <li class="bg-stone-50 p-3 rounded flex items-center">
+                                <span class="bg-brand text-white text-xs font-bold px-2 py-1 rounded mr-3">0-3 сек</span>
+                                <div><b>Хук:</b> Крупный план. Текст: "Чуть не бросил дизайн-школу на первом курсе"</div>
+                            </li>
+                            <li class="bg-stone-50 p-3 rounded flex items-center">
+                                <span class="bg-stone-200 text-stone-700 text-xs font-bold px-2 py-1 rounded mr-3">3-8 сек</span>
+                                <div><b>Контекст:</b> Быстрая смена набросков. "Думал, буду весь день рисовать логотипы"</div>
+                            </li>
+                            <li class="bg-stone-50 p-3 rounded flex items-center">
+                                <span class="bg-stone-200 text-stone-700 text-xs font-bold px-2 py-1 rounded mr-3">8-25 сек</span>
+                                <div><b>Развязка:</b> Моушн, UX, анимация. "Вместо этого освоил визуальные системы"</div>
+                            </li>
+                            <li class="bg-stone-50 p-3 rounded flex items-center">
+                                <span class="bg-brand text-white text-xs font-bold px-2 py-1 rounded mr-3">25-30 сек</span>
+                                <div><b>CTA:</b> "Теперь мыслю как дизайнер, а..." Вопрос к аудитории в комментариях.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="scroll-mt-12 pt-12 border-t border-stone-200">
+            <div class="mb-8">
+                <span class="inline-block py-1 px-3 rounded-full bg-stone-200 text-stone-800 text-xs font-bold tracking-wide uppercase mb-4">Раздел 6</span>
+                <h2 class="text-3xl font-serif font-bold text-stone-900 mb-6">Таймлайн проекта</h2>
+                <p class="text-lg text-stone-600 leading-relaxed mb-6">График реализации проекта разделен на этапы производства, тестирования, запуска и финальной рефлексии.</p>
+            </div>
+
+            <div class="relative border-l-2 border-stone-200 ml-4 md:ml-6 space-y-8 pb-4">
+                <div class="relative pl-8">
+                    <div class="absolute w-4 h-4 bg-white border-2 border-brand rounded-full -left-[9px] top-1"></div>
+                    <h3 class="text-xl font-bold text-stone-900">Неделя 5: Старт производства</h3>
+                    <p class="text-stone-500 mb-2">Создание основного контента (Часть 1)</p>
+                    <ul class="text-sm text-stone-600 list-disc pl-5">
+                        <li>Съемка первых 1-2 эпизодов (B-roll, закадровый голос).</li>
+                        <li>Разработка шаблонов для социальных сетей.</li>
+                        <li>Внедрение ИИ-инструментов (транскрипция, черновики).</li>
+                    </ul>
+                </div>
+                
+                <div class="relative pl-8">
+                    <div class="absolute w-4 h-4 bg-white border-2 border-brand rounded-full -left-[9px] top-1"></div>
+                    <h3 class="text-xl font-bold text-stone-900">Неделя 6: Тестирование и доработка</h3>
+                    <p class="text-stone-500 mb-2">Создание контента (Часть 2)</p>
+                    <ul class="text-sm text-stone-600 list-disc pl-5">
+                        <li>Пре-запуск: выпуск пилота для небольшой аудитории.</li>
+                        <li>Сбор первых отзывов (что понятно, что путает).</li>
+                        <li>Корректировка темпа и монтажа на основе фидбека.</li>
+                    </ul>
+                </div>
+
+                <div class="relative pl-8">
+                    <div class="absolute w-4 h-4 bg-brand rounded-full -left-[9px] top-1 shadow-[0_0_0_4px_rgba(234,88,12,0.2)]"></div>
+                    <h3 class="text-xl font-bold text-stone-900">Неделя 11: Большой запуск</h3>
+                    <p class="text-stone-500 mb-2">Кампания по запуску и продвижению</p>
+                    <ul class="text-sm text-stone-600 list-disc pl-5">
+                        <li>Публикация контента на всех платформах.</li>
+                        <li>Прямая трансляция Q&A.</li>
+                        <li>Стимулирование шеринга и сбор качественных отзывов.</li>
+                    </ul>
+                </div>
+
+                <div class="relative pl-8">
+                    <div class="absolute w-4 h-4 bg-stone-300 border-2 border-stone-400 rounded-full -left-[9px] top-1"></div>
+                    <h3 class="text-xl font-bold text-stone-900">Неделя 12: Финальная презентация</h3>
+                    <p class="text-stone-500 mb-2">Анализ и документация</p>
+                    <ul class="text-sm text-stone-600 list-disc pl-5">
+                        <li>Презентация проекта (демонстрация).</li>
+                        <li>Анализ метрик вовлеченности и влияния.</li>
+                        <li>Рефлексия о профессиональном росте.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="testing" class="scroll-mt-12 pt-12 border-t border-stone-200 pb-24">
+            <div class="mb-8">
+                <span class="inline-block py-1 px-3 rounded-full bg-stone-200 text-stone-800 text-xs font-bold tracking-wide uppercase mb-4">Раздел 7</span>
+                <h2 class="text-3xl font-serif font-bold text-stone-900 mb-6">Юзабилити и Анализ отзывов</h2>
+                <p class="text-lg text-stone-600 leading-relaxed mb-6">Сравнение показателей восприятия контента тестовой группой на Неделе 5 (прототипы) и после внесения изменений при полномасштабном запуске на Неделе 11.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Влияние итераций</h3>
+                    <p class="text-stone-600 mb-4">Тестирование на 6-й неделе показало проблемы с удержанием внимания из-за сложной терминологии. Были внесены следующие изменения:</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start"><span class="text-brand font-bold mr-2">→</span> <span class="text-sm">Ускорен темп в первые 5 секунд видео (Jump cuts).</span></li>
+                        <li class="flex items-start"><span class="text-brand font-bold mr-2">→</span> <span class="text-sm">Добавлены обязательные крупные субтитры.</span></li>
+                        <li class="flex items-start"><span class="text-brand font-bold mr-2">→</span> <span class="text-sm">Академические термины заменены на визуальные метафоры.</span></li>
+                    </ul>
+                    <div class="bg-brand/10 p-4 rounded-lg border border-brand/20">
+                        <p class="text-sm font-semibold text-brand-dark">Итог: Значительный рост по всем метрикам вовлеченности, особенно в категории «Понятность смыслов».</p>
+                    </div>
+                </div>
+
+                <div class="w-full">
+                    <div class="chart-container">
+                        <canvas id="usabilityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Navigation Scroll Spy Logic ---
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // --- Tabs Logic for Content Plan ---
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset all
+                tabBtns.forEach(b => {
+                    b.classList.remove('border-brand', 'text-brand');
+                    b.classList.add('border-transparent', 'text-stone-500');
+                });
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                // Set active
+                btn.classList.remove('border-transparent', 'text-stone-500');
+                btn.classList.add('border-brand', 'text-brand');
+                const targetId = btn.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // --- Chart.js Implementations ---
+        document.addEventListener("DOMContentLoaded", function() {
+            
+            // 1. Audience Doughnut Chart
+            const ctxAudience = document.getElementById('audienceChart').getContext('2d');
+            new Chart(ctxAudience, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Абитуриенты/Школьники (16-18)', 'Студенты дизайна (18-22)', 'Молодые специалисты (23-30)', 'Прочие (искусство)'],
+                    datasets: [{
+                        data: [40, 35, 15, 10],
+                        backgroundColor: [
+                            '#ea580c', // brand
+                            '#fb923c', // brand lighter
+                            '#292524', // stone 800
+                            '#d6d3d1'  // stone 300
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: { family: 'Inter', size: 12 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.parsed + '%';
+                                }
+                            }
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+
+            // 2. Usability Radar/Bar Chart (Comparison)
+            const ctxUsability = document.getElementById('usabilityChart').getContext('2d');
+            new Chart(ctxUsability, {
+                type: 'bar',
+                data: {
+                    labels: ['Вовлеченность', 'Понятность смыслов', 'Удержание (Ret)', 'Эмоциональный отклик'],
+                    datasets: [
+                        {
+                            label: 'Неделя 5 (Тест)',
+                            data: [45, 50, 40, 60],
+                            backgroundColor: '#e7e5e4', // stone 200
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Неделя 11 (Запуск)',
+                            data: [85, 90, 75, 88],
+                            backgroundColor: '#ea580c', // brand
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) { return value + '%' }
+                            },
+                            grid: {
+                                color: '#f5f5f4'
+                            }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { family: 'Inter', size: 12 }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
